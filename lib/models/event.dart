@@ -1,4 +1,3 @@
-
 class Event {
   final String id;
   final String title;
@@ -15,6 +14,30 @@ class Event {
     required this.location,
     required this.date,
   });
+
+  // Convert Event object into JSON.
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'category': category,
+      'location': location,
+      'date': date.toIso8601String(),
+    };
+  }
+
+  // Convert JSON data back into Event object.
+  factory Event.fromJson(Map<String, dynamic> json) {
+    return Event(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      description: json['description'] as String,
+      category: json['category'] as String,
+      location: json['location'] as String,
+      date: DateTime.parse(json['date'] as String),
+    );
+  }
 
   Event copyWith({
     String? title,
